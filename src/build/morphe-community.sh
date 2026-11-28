@@ -32,24 +32,48 @@ community_dl() {
 }
 
 community_patch() {
-	patch "$1" "$2" "morphe"
+	patch "$1" "$2" "morphe" "$3"
 	if [ "${detachPlayStoreUpdates:-false}" = true ]; then
 		if ! ls morphe-universal-*.mpp.disabled >/dev/null 2>&1; then
 			morphe_universal_dl
 		fi
-		morphe_disable_play_store_updates "$1" "$2"
+		morphe_disable_play_store_updates "$1" "$2" "$3"
 	fi
 	unset detachPlayStoreUpdates
 }
 
 _download_target_apk() {
-	local pkg="$1" apk_name="$2" apk_type="$3" arch="$4" dpi="$5" minver="$6" fallback_uptodown="$7"
-	if [[ "$fallback_uptodown" == "true" ]]; then
-		get_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver" || \
-		get_apk_uptodown "$pkg" "$apk_name" "$apk_type"
-	else
-		get_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver"
+	local pkg="$1" apk_name="$2" apk_type="$3" arch="$4" dpi="$5" minver="$6" apk_source="${7:-apkmirror}" fallback_uptodown="${8:-false}" fallback_chplay="${9:-false}" url_template="${10:-}"
+	local ok=1
+
+	case "$apk_source" in
+		direct_url)
+			get_apk_direct_url "$pkg" "$apk_name" "$url_template" && ok=0
+			;;
+		apkpure)
+			get_apkpure "$pkg" "$apk_name" "$apk_type" && ok=0
+			;;
+		uptodown)
+			get_apk_uptodown "$pkg" "$apk_name" "$apk_type" && ok=0
+			;;
+		chplay)
+			get_apk_chplay "$pkg" "$apk_name" "$apk_type" && ok=0
+			;;
+		*)
+			get_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver" && ok=0
+			;;
+	esac
+
+	if [[ $ok -ne 0 && "$fallback_uptodown" == "true" && "$apk_source" != "uptodown" ]]; then
+		yellow_log "[!] Primary APK source ($apk_source) failed for $pkg, falling back to Uptodown..."
+		get_apk_uptodown "$pkg" "$apk_name" "$apk_type" && ok=0
 	fi
+	if [[ $ok -ne 0 && "$fallback_chplay" == "true" && "$apk_source" != "chplay" ]]; then
+		yellow_log "[!] Falling back to Google Play (AuroraStore) for $pkg..."
+		get_apk_chplay "$pkg" "$apk_name" "$apk_type" && ok=0
+	fi
+
+	return $ok
 }
 
 # Reusable single-bundle community app builder
@@ -72,13 +96,17 @@ build_community_app() {
 	src_tag=$(jq -r '.sources[0].tag_mode // ""' <<< "$target_json")
 	[[ "$use_beta" == "true" || -z "$src_tag" ]] && src_tag="$tag"
 
-	local apk_name apk_type arch dpi minver fallback_uptodown
+	local apk_name apk_type arch dpi minver apk_source fallback_uptodown fallback_chplay url_template strip_libs
 	apk_name=$(jq -r '.apk.name' <<< "$target_json")
 	apk_type=$(jq -r '.apk.type // "apk"' <<< "$target_json")
 	arch=$(jq -r '.apk.arch // ""' <<< "$target_json")
 	dpi=$(jq -r '.apk.dpi // ""' <<< "$target_json")
 	minver=$(jq -r '.apk.minver // ""' <<< "$target_json")
+	apk_source=$(jq -r '.apk.source // "apkmirror"' <<< "$target_json")
 	fallback_uptodown=$(jq -r 'if .apk.fallback_uptodown then "true" else "false" end' <<< "$target_json")
+	fallback_chplay=$(jq -r 'if .apk.fallback_chplay then "true" else "false" end' <<< "$target_json")
+	url_template=$(jq -r '.apk.url_template // ""' <<< "$target_json")
+	strip_libs=$(jq -r '.apk.strip_libs // ""' <<< "$target_json")
 
 	export APP_NAME VARIANT OMIT_PATCH_VERSION
 	if [ -n "$GITHUB_ENV" ]; then
@@ -89,7 +117,7 @@ build_community_app() {
 
 	community_dl "$src_name" "$src_owner" "$src_tag"
 	get_patches_key "$patches_dir"
-	_download_target_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver" "$fallback_uptodown"
+	_download_target_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver" "$apk_source" "$fallback_uptodown" "$fallback_chplay" "$url_template"
 
 	release_exists && return 0
 
@@ -99,7 +127,7 @@ build_community_app() {
 	if [[ "$force_detach" == "true" ]]; then
 		detachPlayStoreUpdates=true
 	fi
-	community_patch "$apk_name" "$VARIANT"
+	community_patch "$apk_name" "$VARIANT" "$strip_libs"
 }
 
 # Reusable multi-source / dual-bundle fusion app builder (e.g. reddit-adobo)
@@ -114,7 +142,7 @@ build_fusion_app() {
 	patches_dir=$(jq -r '.patches_dir' <<< "$target_json")
 	auto_discover=$(jq -r 'if .auto_discover then "true" else "false" end' <<< "$target_json")
 
-	local apk_name out_name apk_type arch dpi minver split_exclude fallback_uptodown
+	local apk_name out_name apk_type arch dpi minver split_exclude apk_source fallback_uptodown fallback_chplay
 	apk_name=$(jq -r '.apk.name' <<< "$target_json")
 	out_name=$(jq -r '.apk.out_name // .apk.name' <<< "$target_json")
 	apk_type=$(jq -r '.apk.type // "apk"' <<< "$target_json")
@@ -122,7 +150,9 @@ build_fusion_app() {
 	dpi=$(jq -r '.apk.dpi // ""' <<< "$target_json")
 	minver=$(jq -r '.apk.minver // ""' <<< "$target_json")
 	split_exclude=$(jq -r '.apk.split_exclude // ""' <<< "$target_json")
+	apk_source=$(jq -r '.apk.source // "apkmirror"' <<< "$target_json")
 	fallback_uptodown=$(jq -r 'if .apk.fallback_uptodown then "true" else "false" end' <<< "$target_json")
+	fallback_chplay=$(jq -r 'if .apk.fallback_chplay then "true" else "false" end' <<< "$target_json")
 
 	export APP_NAME VARIANT OMIT_PATCH_VERSION
 	if [ -n "$GITHUB_ENV" ]; then
@@ -173,7 +203,7 @@ build_fusion_app() {
 	fi
 
 	get_patches_key "$patches_dir"
-	_download_target_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver" "$fallback_uptodown"
+	_download_target_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver" "$apk_source" "$fallback_uptodown" "$fallback_chplay"
 
 	release_exists && return 0
 

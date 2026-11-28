@@ -241,23 +241,49 @@
     },
     {
       "id": "komoot",
+      "aliases": ["komoot-rushi", "komoot-doom"],
       "org": "Morphe-Community",
       "app_name": "komoot",
-      "variant": "riky",
+      "variant": "rushi",
       "package": "de.komoot.android",
       "patches_dir": "komoot",
       "omit_patch_version": true,
-      "asset_regex": "komoot.*riky.*apk",
+      "asset_regex": "komoot.*rushi.*apk",
       "sources": [
         {
-          "repo": "riky-dev/morphe-patches",
+          "repo": "rushiranpise/morphe-patches",
           "tag_mode": "latest",
-          "name": "Riky Patches"
+          "name": "Doom (Rushi) Patches"
         }
       ],
       "apk": {
         "name": "komoot-arm64-v8a",
         "type": "bundle"
+      }
+    },
+    {
+      "id": "osmand",
+      "aliases": ["osmand-heval"],
+      "org": "Morphe-Community",
+      "app_name": "osmand",
+      "variant": "heval",
+      "package": "net.osmand",
+      "patches_dir": "osmand",
+      "omit_patch_version": true,
+      "asset_regex": "osmand.*heval.*apk",
+      "sources": [
+        {
+          "repo": "heval99/Heval-Morphe-Patches",
+          "tag_mode": "latest",
+          "name": "Heval Patches"
+        }
+      ],
+      "apk": {
+        "name": "osmand",
+        "type": "apk",
+        "source": "direct_url",
+        "url_template": "https://download.osmand.net/releases/net.osmand-{version}.apk",
+        "strip_libs": "arm64-v8a"
       }
     },
     {

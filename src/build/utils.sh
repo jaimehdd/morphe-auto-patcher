@@ -1321,6 +1321,14 @@ get_apk_chplay() {
 	local pkg_type=${3:-apk} dispenser_url=${4:-}
 
 	local helper_script="./src/build/helper/ggplay_dl/ggplay_dl.py"
+	local req_file="./src/build/helper/ggplay_dl/requirements.txt"
+
+	if ! python3 -c "import requests, google.protobuf, socks" >/dev/null 2>&1; then
+		if [[ -f "$req_file" ]]; then
+			green_log "[+] Installing ggplay_dl Python dependencies..."
+			python3 -m pip install -q -r "$req_file" >/dev/null 2>&1 || true
+		fi
+	fi
 
 	green_log "[+] Downloading $apk_name from Google Play (Ch Play) [$pkg_name]"
 
@@ -1328,7 +1336,7 @@ get_apk_chplay() {
 	[[ -n "$dispenser_url" ]] && dispenser_arg="--dispenser $dispenser_url"
 
 	local result
-	result=$(python "$helper_script" "$pkg_name" "./download/$apk_name.apk" $dispenser_arg 2>&1)
+	result=$(python3 "$helper_script" "$pkg_name" "./download/$apk_name.apk" $dispenser_arg 2>&1)
 	local exit_code=$?
 
 	local logs
@@ -1379,6 +1387,41 @@ get_apk_chplay() {
 			fi
 		fi
 	fi
+}
+
+# Download standalone APK directly from an official URL template (e.g. OsmAnd download.osmand.net)
+get_apk_direct_url() {
+	local pkg_name=$1 apk_name=$2 url_template=$3
+
+	detect_version "$pkg_name"
+	version=$(printf '%s\n' "$version" "$prefer_version" | sort -V | tail -n1)
+	unset prefer_version
+	export version
+
+	if [[ -z "$version" ]]; then
+		red_log "[-] Direct URL download requires a detected target version for $pkg_name"
+		return 1
+	fi
+
+	export_app_version "$version"
+	release_exists && return 0
+
+	local dl_url="${url_template//\{version\}/$version}"
+	green_log "[+] Downloading $apk_name directly from $dl_url"
+
+	if command -v curl >/dev/null 2>&1; then
+		curl -fSL --connect-timeout 15 --max-time 300 -o "./download/$apk_name.apk" "$dl_url" || rm -f "./download/$apk_name.apk"
+	else
+		wget -nv -O "./download/$apk_name.apk" --timeout=120 "$dl_url" || rm -f "./download/$apk_name.apk"
+	fi
+
+	if [[ -s "./download/$apk_name.apk" ]]; then
+		green_log "[+] Successfully downloaded $apk_name ($version)"
+		return 0
+	fi
+
+	red_log "[-] Failed to download $apk_name from $dl_url"
+	return 1
 }
 
 #################################################
@@ -1432,8 +1475,10 @@ patch() {
 #################################################
 
 morphe_disable_play_store_updates() {
-	local input_apk="./release/$1-$2.apk"
-	local output_apk="./release/$1-$2-detached.apk"
+	local out_name="$1-$2.apk"
+	[[ -n "$3" ]] && out_name="$1-$3-$2.apk"
+	local input_apk="./release/$out_name"
+	local output_apk="./release/${out_name%.apk}-detached.apk"
 	local patches_args
 	patches_args="$(morphe_patches_args "-p" "morphe-universal-*.mpp.disabled")"
 
