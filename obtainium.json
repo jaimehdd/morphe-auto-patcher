@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 2,
+  "apps": [
+    {
+      "id": "com.google.android.youtube",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "YouTube",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^youtube-[0-9].*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.google.android.apps.youtube.music",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "YouTube Music",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^youtube-music-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.reddit.frontpage",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Reddit",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^reddit-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.facebook.katana",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Facebook",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^facebook-hush-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.facebook.orca",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Messenger",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^messenger-hush-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.instagram.android",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Instagram",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^instagram-hush-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.zhiliaoapp.musically",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "TikTok",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^tiktok-hush-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.google.android.apps.photos",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Google Photos",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^google-photos-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.mobilefootie.wc2010",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "FotMob",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^fotmob-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "de.komoot.android",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Komoot",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^komoot-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "net.osmand",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "OsmAnd",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^osmand-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.adguard.android",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "AdGuard",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^adguard-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.brave.browser",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Brave",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^brave-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.booking",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Booking.com",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^booking-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.windyty.android",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Windy",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^windy-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "com.linkedin.android",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "LinkedIn",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^linkedin-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    },
+    {
+      "id": "top.nkbe.niagram",
+      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
+      "author": "jaimehdd",
+      "name": "Niagram",
+      "preferredApkIndex": 0,
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^niagram-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "overrideSource": "GitHub",
+      "allowIdChange": true,
+      "categories": [
+        "Morphe"
+      ]
+    }
+  ]
+}
