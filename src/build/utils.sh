@@ -1444,13 +1444,23 @@ patch() {
 		if [[ -s "./src/options/$2.json" ]]; then
 			options_arg="--options-file ./src/options/$2.json"
 		fi
+		local patch_log
+		patch_log=$(mktemp)
 		if ! (
+			set -o pipefail
 			unset CI GITHUB_ACTION GITHUB_ACTIONS GITHUB_ACTOR GITHUB_ENV GITHUB_EVENT_NAME GITHUB_EVENT_PATH GITHUB_HEAD_REF GITHUB_JOB GITHUB_REF GITHUB_REPOSITORY GITHUB_RUN_ID GITHUB_RUN_NUMBER GITHUB_SHA GITHUB_WORKFLOW GITHUB_WORKSPACE RUN_ID RUN_NUMBER
-			eval java -jar morphe-desktop-*.jar patch $(morphe_patches_args "-p") $options_arg $strip_arg --out=./release/$out_name$excludePatches$includePatches --keystore=./src/morphe.keystore --force --continue-on-error ./download/$1.apk
+			eval java -jar morphe-desktop-*.jar patch $(morphe_patches_args "-p") $options_arg $strip_arg --out=./release/$out_name$excludePatches$includePatches --keystore=./src/morphe.keystore --force --continue-on-error ./download/$1.apk 2>&1 | tee "$patch_log"
 		); then
+			rm -f "$patch_log"
 			red_log "[-] Morphe patching failed for $1"
 			exit 1
 		fi
+		if grep -q "Applying 0 patches" "$patch_log"; then
+			rm -f "$patch_log"
+			red_log "[-] Morphe applied 0 patches for $1 (check patch names or section headers)"
+			exit 1
+		fi
+		rm -f "$patch_log"
 		if ! ls ./release/$out_name >/dev/null 2>&1; then
 			red_log "[-] Output APK not found in ./release/ for $1"
 			exit 1
