@@ -15,11 +15,22 @@ separate_morphe_universal_patches=true
 
 morphe_universal_dl() {
 	local patches_tag="${1:-$tag}"
-	dl_gh "morphe-patches" "MorpheApp" "$patches_tag" "true"
-	for patches_file in patches-*.mpp; do
+	local tmp_dir
+	tmp_dir=$(mktemp -d)
+	(
+		cd "$tmp_dir" || exit 1
+		dl_gh "morphe-patches" "MorpheApp" "$patches_tag" "true"
+	) || {
+		rm -rf "$tmp_dir"
+		exit 1
+	}
+	local patches_file base
+	for patches_file in "$tmp_dir"/patches-*.mpp; do
 		[ -e "$patches_file" ] || continue
-		mv "$patches_file" "morphe-universal-$patches_file.disabled"
+		base=$(basename "$patches_file")
+		mv "$patches_file" "morphe-universal-${base}.disabled"
 	done
+	rm -rf "$tmp_dir"
 }
 
 community_dl() {
