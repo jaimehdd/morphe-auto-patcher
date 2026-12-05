@@ -114,13 +114,15 @@ def patch_default_launcher_resources(
 
         src_bg = res_root / "drawable" / "icon_3_background_sa.xml"
         if src_bg.is_file():
+            bg_existed = (anydpi / f"{default_icon}_background.xml").is_file()
             for density in DENSITIES:
                 for ext in ("webp", "png"):
                     p = res_root / f"mipmap-{density}" / f"{default_icon}_background.{ext}"
                     if p.is_file():
                         p.unlink()
+                        bg_existed = True
                         replaced += 1
-            if anydpi.is_dir():
+            if bg_existed and anydpi.is_dir():
                 shutil.copy2(src_bg, anydpi / f"{default_icon}_background.xml")
                 replaced += 1
 
