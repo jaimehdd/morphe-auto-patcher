@@ -119,19 +119,6 @@
       ]
     },
     {
-      "id": "de.komoot.android",
-      "url": "https://github.com/jaimehdd/morphe-auto-patcher",
-      "author": "jaimehdd",
-      "name": "Komoot",
-      "preferredApkIndex": 0,
-      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^komoot-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
-      "overrideSource": "GitHub",
-      "allowIdChange": true,
-      "categories": [
-        "Morphe"
-      ]
-    },
-    {
       "id": "net.osmand",
       "url": "https://github.com/jaimehdd/morphe-auto-patcher",
       "author": "jaimehdd",

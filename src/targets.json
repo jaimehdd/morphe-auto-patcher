@@ -240,28 +240,6 @@
       }
     },
     {
-      "id": "komoot",
-      "aliases": ["komoot-rushi", "komoot-doom"],
-      "org": "Morphe-Community",
-      "app_name": "komoot",
-      "variant": "rushi",
-      "package": "de.komoot.android",
-      "patches_dir": "komoot",
-      "omit_patch_version": true,
-      "asset_regex": "komoot.*rushi.*apk",
-      "sources": [
-        {
-          "repo": "rushiranpise/morphe-patches",
-          "tag_mode": "latest",
-          "name": "Doom (Rushi) Patches"
-        }
-      ],
-      "apk": {
-        "name": "komoot-arm64-v8a",
-        "type": "bundle"
-      }
-    },
-    {
       "id": "osmand",
       "aliases": ["osmand-heval"],
       "org": "Morphe-Community",
@@ -372,7 +350,8 @@
         "type": "bundle",
         "arch": "universal",
         "dpi": "120-640dpi",
-        "minver": "Android 12L+"
+        "minver": "Android 12L+",
+        "fallback_chplay": true
       }
     },
     {

@@ -23,7 +23,6 @@ DISPLAY_NAMES: dict[str, str] = {
     "tiktok": "TikTok",
     "photos": "Google Photos",
     "fotmob": "FotMob",
-    "komoot": "Komoot",
     "osmand": "OsmAnd",
     "adguard": "AdGuard",
     "brave": "Brave",

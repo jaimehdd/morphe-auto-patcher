@@ -148,6 +148,21 @@ adguard() {
 	community_patch "adguard" "rushi"
 }
 
+komoot() {
+	APP_NAME="komoot"
+	VARIANT="rushi"
+	echo "APP_NAME=$APP_NAME" >> $GITHUB_ENV
+	echo "VARIANT=$VARIANT" >> $GITHUB_ENV
+
+	rushi_dl
+	get_patches_key "komoot"
+	get_apk "de.komoot.android" "komoot-arm64-v8a" "bundle"
+
+	release_exists && return 0
+
+	community_patch "komoot-arm64-v8a" "rushi"
+}
+
 morphe_dl() {
 	local patches_tag="latest"
 	[ "$use_beta" = true ] && patches_tag="prerelease"
@@ -191,6 +206,9 @@ case "$1" in
 		;;
 	adguard)
 		adguard
+		;;
+	komoot)
+		komoot
 		;;
 	reddit|reddit-morphe)
 		reddit
