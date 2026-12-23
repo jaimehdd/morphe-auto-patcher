@@ -16,7 +16,7 @@ REPO_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}"
 DISPLAY_NAMES: dict[str, str] = {
     "youtube": "YouTube",
     "youtube-music": "YouTube Music",
-    "reddit-adobo": "Reddit",
+    "reddit": "Reddit",
     "facebook": "Facebook",
     "messenger": "Messenger",
     "instagram": "Instagram",

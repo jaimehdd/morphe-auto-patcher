@@ -53,31 +53,21 @@
       }
     },
     {
-      "id": "reddit-adobo",
-      "aliases": ["reddit"],
-      "org": "Morphe-Community",
+      "id": "reddit",
+      "aliases": ["reddit-morphe"],
+      "org": "Morphe",
       "app_name": "reddit",
-      "variant": "adobo",
+      "variant": "morphe",
       "package": "com.reddit.frontpage",
-      "patches_dir": "reddit-adobo",
+      "patches_dir": "reddit-morphe",
       "omit_patch_version": false,
-      "fusion": true,
-      "asset_regex": "reddit.*adobo.*apk",
+      "asset_regex": "^reddit-arm64-v8a-morphe\\.apk$",
+      "experimental_key": "reddit_experimental_support",
       "sources": [
         {
           "repo": "MorpheApp/morphe-patches",
           "tag_mode": "latest",
-          "version_prefix": "m",
-          "role": "morphe",
-          "name": "Morphe Base Engine & Patches"
-        },
-        {
-          "repo": "jkennethcarino/adobo",
-          "tag_mode": "prerelease",
-          "ci_tag_mode": "all",
-          "version_prefix": "a",
-          "role": "community",
-          "name": "Adobo Patches"
+          "name": "Morphe Patches"
         }
       ],
       "apk": {

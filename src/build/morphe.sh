@@ -43,11 +43,31 @@ youtube-music() {
 	patch "youtube-music-arm64-v8a" "morphe" "morphe"
 }
 
+reddit() {
+	APP_NAME="reddit"
+	VARIANT="morphe"
+	echo "APP_NAME=$APP_NAME" >> $GITHUB_ENV
+	echo "VARIANT=$VARIANT" >> $GITHUB_ENV
+
+	morphe_dl
+	get_patches_key "reddit-morphe"
+	prefer_version="$reddit_experimental_support"
+	get_apk "com.reddit.frontpage" "reddit" "bundle_extract"
+
+	release_exists && return 0
+
+	split_editor "reddit" "reddit-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86_64 split_config.mdpi split_config.ldpi split_config.hdpi split_config.xhdpi split_config.xxhdpi split_config.tvdpi"
+	patch "reddit-arm64-v8a" "morphe" "morphe"
+}
+
 case "$1" in
 	youtube|youtube-morphe)
 		youtube
 		;;
 	youtube-music|youtube-music-morphe)
 		youtube-music
+		;;
+	reddit|reddit-morphe)
+		reddit
 		;;
 esac
