@@ -200,6 +200,7 @@
       "app_name": "google-photos",
       "variant": "loki",
       "package": "com.google.android.apps.photos",
+      "installed_package": "com.google.android.apps.photos.loki",
       "patches_dir": "gg-photos",
       "omit_patch_version": true,
       "asset_regex": "(google-photos|gg-photos).*loki.*apk",

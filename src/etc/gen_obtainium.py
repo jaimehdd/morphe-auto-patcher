@@ -51,6 +51,11 @@ def release_regex_for(target: dict[str, Any]) -> str:
     return f"^{prefix}-.*"
 
 
+def installed_package_for(target: dict[str, Any]) -> str:
+    """Package ID on the device, which differs from the stock one if a patch renames the app."""
+    return target.get("installed_package", target["package"])
+
+
 def build_obtainium_entry(target: dict[str, Any]) -> dict[str, Any]:
     tid = target["id"]
     name = DISPLAY_NAMES.get(tid, target["app_name"].replace("-", " ").title())
@@ -83,7 +88,7 @@ def build_obtainium_entry(target: dict[str, Any]) -> dict[str, Any]:
     }
 
     return {
-        "id": target["package"],
+        "id": installed_package_for(target),
         "url": REPO_URL,
         "author": REPO_OWNER,
         "name": name,
@@ -144,7 +149,7 @@ def main() -> None:
 
     for target, entry in zip(targets, entries):
         name = entry["name"]
-        pkg = f"`{target['package']}`"
+        pkg = f"`{installed_package_for(target)}`"
         sources_md = " + ".join(
             f"[{s['name']}](https://github.com/{s['repo']}/releases)"
             for s in target.get("sources", [])
