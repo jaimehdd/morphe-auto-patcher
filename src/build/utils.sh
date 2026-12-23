@@ -842,12 +842,18 @@ get_apk() {
 		for page_num in $(seq 1 10); do
 			local page_url="$list_url"
 			if [[ $page_num -gt 1 ]]; then
-				page_url="${list_url%%\?*}/page/$page_num/?${list_url#*\?}"
+				local list_path="${list_url%%\?*}"
+				page_url="${list_path%/}/page/$page_num/?${list_url#*\?}"
 			fi
 			_cf_get "$page_url" || return 1
 			if [[ -n "$target_ver_dot" ]]; then
 				version_href=$(echo "$html" | $pup 'h5.appRowTitle a.fontBlack json{}' | \
-					jq -r --arg v "$target_ver_dot" '.[] | select(.text | contains($v)) | .href' | head -1)
+					jq -r --arg v "$target_ver_dot" '
+						# Whole versions only: 1.5.0 must not match 11.5.0 or 1.5.01.
+						first(.[] | select(.text | split($v) as $parts |
+							any(range(0; ($parts | length) - 1); . as $i |
+								($parts[$i] | test("[0-9.]$") | not) and
+								($parts[$i + 1] | test("^[0-9.]") | not))) | .href) // empty')
 			else
 				version_href=$(echo "$html" | $pup 'h5.appRowTitle a.fontBlack json{}' | \
 					jq -r '.[] | select(.text | test("(?i)beta|alpha") | not) | .href' | head -1)
@@ -1408,6 +1414,29 @@ get_apk_direct_url() {
 #################################################
 
 # Patching apps with CLI:
+# Failed patches are listed in the release notes by .github/actions/release.
+FAILED_PATCHES_FILE="./download/failed-patches.txt"
+
+# A zero exit code and a signed APK do not prove any patch ran (--continue-on-error).
+# Record failed patches, and return 1 unless at least one patch was applied.
+check_patch_log() {
+	local log=$1 name=$2 failed
+	failed=$(sed -n 's/^.*ERROR: Failed: //p' "$log" | tr -d '\r')
+	if [[ -n "$failed" ]]; then
+		yellow_log "[!] Failed patches for $name:"
+		sed 's/^/    /' <<< "$failed"
+		printf '%s\n' "$failed" >> "$FAILED_PATCHES_FILE"
+	fi
+	if grep -q "Applying 0 patches" "$log"; then
+		red_log "[-] Morphe applied 0 patches for $name (check patch names or section headers)"
+		return 1
+	fi
+	if ! grep -Eq 'INFO: Applied: [^[:space:]]' "$log"; then
+		red_log "[-] No patch was applied successfully for $name"
+		return 1
+	fi
+}
+
 patch() {
 	green_log "[+] Patching $1:"
 	if [ -f "./download/$1.apk" ]; then
@@ -1436,9 +1465,8 @@ patch() {
 			red_log "[-] Morphe patching failed for $1"
 			exit 1
 		fi
-		if grep -q "Applying 0 patches" "$patch_log"; then
+		if ! check_patch_log "$patch_log" "$1"; then
 			rm -f "$patch_log"
-			red_log "[-] Morphe applied 0 patches for $1 (check patch names or section headers)"
 			exit 1
 		fi
 		rm -f "$patch_log"
@@ -1491,9 +1519,8 @@ morphe_disable_play_store_updates() {
 		red_log "[-] Failed to disable Play Store updates for $1"
 		exit 1
 	fi
-	if grep -q "Applying 0 patches" "$patch_log"; then
+	if ! check_patch_log "$patch_log" "$1 (Disable Play Store updates)"; then
 		rm -f "$patch_log"
-		red_log "[-] Disable Play Store updates applied 0 patches for $1"
 		exit 1
 	fi
 	rm -f "$patch_log"

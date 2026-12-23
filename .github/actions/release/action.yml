@@ -37,6 +37,12 @@ runs:
           echo "* **Variant**: \`${VARIANT:-unknown}\`"
           echo "* **Target Version**: \`${APP_VERSION:-unknown}\`"
           echo "* **Patch Version**: \`${patch_version:-unknown}\`"
+          if [ -s ./download/failed-patches.txt ]; then
+            echo ""
+            echo "### ⚠️ Failed Patches"
+            echo "These patches were selected but failed to apply, so their features are missing from this build:"
+            sort -u ./download/failed-patches.txt | sed 's/^/* /'
+          fi
           echo ""
           echo "### 🔗 Upstream Changelogs & Sources :point_down:"
           if [ -f "src/targets.json" ]; then
@@ -96,6 +102,8 @@ runs:
         tag: ${{ env.RELEASE_TAG }}
         bodyFile: ${{ github.workspace }}-CHANGELOG.txt
         allowUpdates: true
+        # Old releases are deleted next, so never continue past a failed upload.
+        artifactErrorsFailBuild: true
 
     - name: Cleanup old releases
       if: env.has_files == 'true'
