@@ -198,22 +198,22 @@
       "aliases": ["google-photos"],
       "org": "Morphe-Community",
       "app_name": "google-photos",
-      "variant": "loki",
+      "variant": "kasimeka",
       "package": "com.google.android.apps.photos",
-      "installed_package": "com.google.android.apps.photos.loki",
+      "installed_package": "app.morphe.android.apps.photos",
       "patches_dir": "gg-photos",
       "omit_patch_version": true,
-      "asset_regex": "(google-photos|gg-photos).*loki.*apk",
+      "asset_regex": "(google-photos|gg-photos).*kasimeka.*apk",
       "sources": [
         {
-          "repo": "lokesh-sparrow/loki-patches",
+          "repo": "kasimeka/morphe-patches",
           "tag_mode": "latest",
-          "name": "Loki Patches"
+          "name": "Kasimeka Patches"
         }
       ],
       "apk": {
         "name": "gg-photos-arm64-v8a",
-        "type": "bundle",
+        "type": "apk",
         "arch": "arm64-v8a"
       }
     },
@@ -360,19 +360,19 @@
     },
     {
       "id": "linkedin",
-      "aliases": ["linkedin-loki", "linkedin-badfella", "linkedin-michii"],
+      "aliases": ["linkedin-amfakh", "linkedin-loki", "linkedin-badfella", "linkedin-michii"],
       "org": "Morphe-Community",
       "app_name": "linkedin",
-      "variant": "loki",
+      "variant": "amfakh",
       "package": "com.linkedin.android",
       "patches_dir": "linkedin",
       "omit_patch_version": true,
-      "asset_regex": "linkedin.*loki.*apk",
+      "asset_regex": "linkedin.*amfakh.*apk",
       "sources": [
         {
-          "repo": "lokesh-sparrow/loki-patches",
+          "repo": "amfakh/fakh-patches",
           "tag_mode": "latest",
-          "name": "Loki Patches"
+          "name": "Amfakh Patches"
         }
       ],
       "apk": {

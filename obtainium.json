@@ -93,7 +93,7 @@
       ]
     },
     {
-      "id": "com.google.android.apps.photos.loki",
+      "id": "app.morphe.android.apps.photos",
       "url": "https://github.com/jaimehdd/morphe-auto-patcher",
       "author": "jaimehdd",
       "name": "Google Photos",
