@@ -198,21 +198,22 @@
       "aliases": ["google-photos"],
       "org": "Morphe-Community",
       "app_name": "google-photos",
-      "variant": "akash-sriram",
+      "variant": "loki",
       "package": "com.google.android.apps.photos",
       "patches_dir": "gg-photos",
-      "omit_patch_version": false,
-      "asset_regex": "(google-photos|gg-photos).*akash-sriram.*apk",
+      "omit_patch_version": true,
+      "asset_regex": "(google-photos|gg-photos).*loki.*apk",
       "sources": [
         {
-          "repo": "Akash-Sriram/morphe-google-photos",
+          "repo": "lokesh-sparrow/loki-patches",
           "tag_mode": "latest",
-          "name": "Akash Sriram Google Photos Patches"
+          "name": "Loki Patches"
         }
       ],
       "apk": {
         "name": "gg-photos-arm64-v8a",
-        "type": "apk"
+        "type": "bundle",
+        "arch": "arm64-v8a"
       }
     },
     {
@@ -268,37 +269,39 @@
       "id": "adguard",
       "org": "Morphe-Community",
       "app_name": "adguard",
-      "variant": "ginarena",
+      "variant": "heval",
       "package": "com.adguard.android",
       "patches_dir": "adguard",
       "omit_patch_version": true,
-      "asset_regex": "adguard.*ginarena.*apk",
+      "asset_regex": "adguard.*heval.*apk",
       "sources": [
         {
-          "repo": "ginDoki19/GinArena-patch",
+          "repo": "heval99/Heval-Morphe-Patches",
           "tag_mode": "latest",
-          "name": "GinArena Patches"
+          "name": "Heval Patches"
         }
       ],
       "apk": {
         "name": "adguard",
-        "type": "apk"
+        "type": "apk",
+        "source": "direct_url",
+        "url_template": "https://github.com/AdguardTeam/AdguardForAndroid/releases/download/v{version}/adguard-{version}.apk"
       }
     },
     {
       "id": "brave",
       "org": "Morphe-Community",
       "app_name": "brave",
-      "variant": "proteus",
+      "variant": "heval",
       "package": "com.brave.browser",
       "patches_dir": "brave",
       "omit_patch_version": true,
-      "asset_regex": "brave.*proteus.*apk",
+      "asset_regex": "brave.*heval.*apk",
       "sources": [
         {
-          "repo": "ineednotitle/Proteus-Patches",
+          "repo": "heval99/Heval-Morphe-Patches",
           "tag_mode": "latest",
-          "name": "Proteus Patches"
+          "name": "Heval Patches"
         }
       ],
       "apk": {
@@ -356,19 +359,19 @@
     },
     {
       "id": "linkedin",
-      "aliases": ["linkedin-badfella", "linkedin-michii"],
+      "aliases": ["linkedin-loki", "linkedin-badfella", "linkedin-michii"],
       "org": "Morphe-Community",
       "app_name": "linkedin",
-      "variant": "badfella",
+      "variant": "loki",
       "package": "com.linkedin.android",
       "patches_dir": "linkedin",
       "omit_patch_version": true,
-      "asset_regex": "linkedin.*badfella.*apk",
+      "asset_regex": "linkedin.*loki.*apk",
       "sources": [
         {
-          "repo": "XBadFellaX/BadFella-Patches",
+          "repo": "lokesh-sparrow/loki-patches",
           "tag_mode": "latest",
-          "name": "BadFella Patches"
+          "name": "Loki Patches"
         }
       ],
       "apk": {

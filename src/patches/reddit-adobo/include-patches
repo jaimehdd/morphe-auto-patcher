@@ -7,10 +7,9 @@ Hide Ask button from search bar
 Disable home feed swipe
 Disable home feed auto-refresh
 Disable home feed refresh on back to exit
-Remove screenshot detection
 Hide community highlights
 Hide share count
 Hide awards
-Deactivate Firebase Analytics
+Hide videos for you
+Hide search answers preview
 Make system navigation bar transparent
-Hide prominent search bar

@@ -98,7 +98,7 @@
       "author": "jaimehdd",
       "name": "Google Photos",
       "preferredApkIndex": 0,
-      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^google-photos-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"pseudo\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
+      "additionalSettings": "{\"includePrereleases\":false,\"includeDrafts\":false,\"verifyLatestTag\":false,\"fallbackToOlderReleases\":true,\"filterReleaseTitlesByRegEx\":\"^google-photos-.*\",\"invertReleaseTitlesFilter\":false,\"filterReleaseNotesByRegEx\":\"\",\"invertReleaseNotesFilter\":false,\"sortMethodChoice\":\"date\",\"versionStringSource\":\"default\",\"versionExtractionRegEx\":\"(\\\\d[\\\\w.-]+)\",\"matchGroupToUse\":\"\",\"versionDetection\":\"auto\",\"apkFilterRegEx\":\"\",\"invertAPKFilter\":false,\"autoApkFilterByArch\":true,\"includeZips\":false,\"includeTarballs\":false,\"releaseDateAsVersion\":false,\"releaseTitleAsVersion\":false,\"extractVersionFromAssetName\":false,\"useVersionCodeAsOSVersion\":false}",
       "overrideSource": "GitHub",
       "allowIdChange": true,
       "categories": [
