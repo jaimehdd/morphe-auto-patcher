@@ -288,6 +288,16 @@ dl_gl() {
 
 #################################################
 
+# Escape a string for safe embedding inside double quotes passed to eval
+_escape_dq() {
+	local s="$1"
+	s="${s//\\/\\\\}"
+	s="${s//\"/\\\"}"
+	s="${s//\$/\\\$}"
+	s="${s//\`/\\\`}"
+	printf '%s' "$s"
+}
+
 # Get patches list:
 get_patches_key() {
 	excludePatches=""
@@ -326,12 +336,14 @@ get_patches_key() {
 			fi
 
 			excludeLinesFound=true
+			local esc_line1
+			esc_line1="$(_escape_dq "$line1")"
 			if [ "$current_section" = "morphe" ]; then
-				morpheExcludePatches+=" -d \"$line1\""
+				morpheExcludePatches+=" -d \"$esc_line1\""
 			elif [ "$current_section" = "community" ]; then
-				communityExcludePatches+=" -d \"$line1\""
+				communityExcludePatches+=" -d \"$esc_line1\""
 			else
-				excludePatches+=" -d \"$line1\""
+				excludePatches+=" -d \"$esc_line1\""
 			fi
 		done < "$patchDir/exclude-patches"
 	fi
@@ -374,12 +386,14 @@ get_patches_key() {
 				continue
 			fi
 
+			local esc_patch_name
+			esc_patch_name="$(_escape_dq "$patch_name")"
 			if [ "$current_section" = "morphe" ]; then
-				morpheIncludePatches+=" -e \"$patch_name\"$patch_opts"
+				morpheIncludePatches+=" -e \"$esc_patch_name\"$patch_opts"
 			elif [ "$current_section" = "community" ]; then
-				communityIncludePatches+=" -e \"$patch_name\"$patch_opts"
+				communityIncludePatches+=" -e \"$esc_patch_name\"$patch_opts"
 			else
-				includePatches+=" -e \"$patch_name\"$patch_opts"
+				includePatches+=" -e \"$esc_patch_name\"$patch_opts"
 			fi
 		done < "$patchDir/include-patches"
 	fi
@@ -461,8 +475,11 @@ auto_include_community_patches() {
 		line="${line%$'\r'}"
 		[[ "$line" =~ ^[[:space:]]*Name:[[:space:]]*(.*)$ ]] || continue
 		patch_name="${BASH_REMATCH[1]}"
-		patch_name="$(echo "$patch_name" | xargs)"
+		patch_name="${patch_name#"${patch_name%%[![:space:]]*}"}"
+		patch_name="${patch_name%"${patch_name##*[![:space:]]}"}"
 		[[ -z "$patch_name" ]] && continue
+		local esc_patch_name
+		esc_patch_name="$(_escape_dq "$patch_name")"
 
 		# Exclusive exclusions: x86 architecture, Clone / package rename, or GmsCore support
 		if [[ "$patch_name" =~ [xX]86 ]] || [[ "$patch_name" =~ [Cc]lone ]] || [[ "$patch_name" =~ [Cc]hange[[:space:]]+package[[:space:]]+name ]] || [[ "$patch_name" =~ [Ii]nstall[[:space:]]+next[[:space:]]+to ]] || [[ "$patch_name" =~ [Gg]ms[Cc]ore ]]; then
@@ -472,9 +489,9 @@ auto_include_community_patches() {
 		fi
 
 		# Check if already excluded via get_patches_key or exclude-patches file
-		if [[ "$communityExcludePatches" == *"-d \"$patch_name\""* ]] || \
-		   [[ "$morpheExcludePatches" == *"-d \"$patch_name\""* ]] || \
-		   [[ "$excludePatches" == *"-d \"$patch_name\""* ]] || \
+		if [[ "$communityExcludePatches" == *"-d \"$esc_patch_name\""* ]] || \
+		   [[ "$morpheExcludePatches" == *"-d \"$esc_patch_name\""* ]] || \
+		   [[ "$excludePatches" == *"-d \"$esc_patch_name\""* ]] || \
 		   { [ -f "$exclude_file" ] && grep -Fxq "$patch_name" "$exclude_file"; }; then
 			yellow_log "[-] Auto-excluding (in exclude-patches): $patch_name"
 			((excluded_count++))
@@ -482,12 +499,12 @@ auto_include_community_patches() {
 		fi
 
 		# Check if already included in includePatches or communityIncludePatches
-		if [[ "$communityIncludePatches" == *"-e \"$patch_name\""* ]] || \
-		   [[ "$includePatches" == *"-e \"$patch_name\""* ]]; then
+		if [[ "$communityIncludePatches" == *"-e \"$esc_patch_name\""* ]] || \
+		   [[ "$includePatches" == *"-e \"$esc_patch_name\""* ]]; then
 			continue
 		fi
 
-		communityIncludePatches+=" -e \"$patch_name\""
+		communityIncludePatches+=" -e \"$esc_patch_name\""
 		((included_count++))
 	done <<< "$raw_patches"
 
