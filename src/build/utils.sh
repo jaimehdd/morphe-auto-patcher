@@ -599,117 +599,98 @@ if codes:
 	fi
 }
 
-_ensure_flaresolverr() {
-	if curl -s http://localhost:8191/ >/dev/null 2>&1; then
+INVPW_VERSION="77.65.2"
+INVPW_PLAYWRIGHT_VERSION="1.61.0" # newest client supported by the engine of INVPW_VERSION
+INVPW_VENV="/tmp/invpw-venv"
+INVPW_ENDPOINT_FILE="/tmp/invpw-ws-endpoint.txt"
+INVPW_SERVER_LOG="/tmp/invpw-server.log"
+INVPW_FAILED_FILE="/tmp/invpw-failed"
+
+# Install and start the invisible-playwright browser server on first use.
+# Logs go to stderr because callers may run inside a command substitution.
+# State lives in files so it also survives subshells.
+_ensure_invpw() {
+	[[ -n "${INVPW_WS:-}" ]] && return 0
+	if [[ -s "$INVPW_ENDPOINT_FILE" ]] && pgrep -f invpw_server.py >/dev/null 2>&1; then
 		return 0
 	fi
-	if ! command -v docker >/dev/null 2>&1; then
+	[[ -e "$INVPW_FAILED_FILE" ]] && return 1
+	if [[ "$(uname -s)-$(uname -m)" != "Linux-x86_64" ]]; then
+		red_log "[-] invisible-playwright needs Linux x86_64 (or set INVPW_WS to a running server)" >&2
 		return 1
 	fi
-	green_log "[*] Starting FlareSolverr container on demand..."
-	docker start flaresolverr >/dev/null 2>&1 || \
-		docker run -d --name flaresolverr -p 8191:8191 ghcr.io/flaresolverr/flaresolverr:latest >/dev/null 2>&1 || true
-	for i in $(seq 1 30); do
-		if curl -s http://localhost:8191/ >/dev/null 2>&1; then
-			green_log "[+] FlareSolverr is ready."
-			return 0
-		fi
-		sleep 2
-	done
-	red_log "[-] FlareSolverr failed to start within timeout"
-	return 1
-}
 
-_ensure_cfb() {
-	if curl -s http://localhost:8000/ >/dev/null 2>&1; then
-		return 0
-	fi
-	if ! command -v docker >/dev/null 2>&1; then
+	green_log "[*] Starting invisible-playwright on demand..." >&2
+	rm -f "$INVPW_ENDPOINT_FILE"
+	if ! _install_invpw >&2; then
+		red_log "[-] invisible-playwright failed to install" >&2
+		touch "$INVPW_FAILED_FILE"
 		return 1
 	fi
-	green_log "[*] Starting CloudflareBypassForScraping container on demand..."
-	docker start cloudflarebypass >/dev/null 2>&1 || \
-		docker run -d --name cloudflarebypass -p 8000:8000 ghcr.io/sarperavci/cloudflarebypassforscraping:latest >/dev/null 2>&1 || true
-	for i in $(seq 1 30); do
-		if curl -s http://localhost:8000/ >/dev/null 2>&1; then
-			green_log "[+] CloudflareBypassForScraping is ready."
+
+	# Third-party browser: do not hand it the repository token.
+	env -u GITHUB_TOKEN nohup "$INVPW_VENV/bin/python" ./src/build/helper/invpw_server.py \
+		"$INVPW_ENDPOINT_FILE" >"$INVPW_SERVER_LOG" 2>&1 </dev/null &
+	local server_pid=$!
+	for _ in $(seq 1 60); do
+		if [[ -s "$INVPW_ENDPOINT_FILE" ]]; then
+			green_log "[+] invisible-playwright is ready." >&2
 			return 0
 		fi
+		kill -0 "$server_pid" 2>/dev/null || break
 		sleep 2
 	done
-	red_log "[-] CloudflareBypassForScraping failed to start within timeout"
+	red_log "[-] invisible-playwright failed to start" >&2
+	sed 's/^/    /' "$INVPW_SERVER_LOG" >&2 || true
+	kill "$server_pid" 2>/dev/null || true
+	touch "$INVPW_FAILED_FILE"
 	return 1
 }
 
-_fs_get() {
-	local url=$1
-	local max_retries=3
-	local attempt
-	_ensure_flaresolverr || return 1
-	for attempt in $(seq 1 $max_retries); do
-		local response
-		response=$(curl -s -X POST 'http://localhost:8191/v1' \
-			-H 'Content-Type: application/json' \
-			-d "{\"cmd\":\"request.get\",\"url\":\"$url\",\"maxTimeout\":15000}")
-		local status
-		status=$(echo "$response" | jq -r '.status // empty')
-		if [[ "$status" == "ok" ]]; then
-			html=$(echo "$response" | jq -r '.solution.response // empty')
-			export FS_COOKIES
-			FS_COOKIES=$(echo "$response" | jq -r '[.solution.cookies[] | .name + "=" + .value] | join("; ")')
-			user_agent=$(echo "$response" | jq -r '.solution.userAgent // empty')
-			return 0
-		fi
-		yellow_log "[!] FlareSolverr attempt $attempt/$max_retries failed: $url"
-		sleep 5
-	done
-	red_log "[-] FlareSolverr failed after $max_retries attempts: $url"
-	return 1
+_install_invpw() {
+	if ! command -v Xvfb >/dev/null 2>&1 || ! ldconfig -p | grep -c 'libgtk-3\.so' >/dev/null || ! ldconfig -p | grep -c 'libasound\.so' >/dev/null; then
+		sudo apt-get update -qq || return 1
+		sudo apt-get install -y -qq xvfb libgtk-3-0t64 libasound2t64 >/dev/null || \
+			sudo apt-get install -y -qq xvfb libgtk-3-0 libasound2 >/dev/null || return 1
+	fi
+	local py="$INVPW_VENV/bin/python"
+	[[ -x "$py" ]] || python3 -m venv "$INVPW_VENV" || return 1
+	env -u GITHUB_TOKEN "$py" -m pip install -q --disable-pip-version-check \
+		"invisible-playwright[remote]==$INVPW_VERSION" "playwright==$INVPW_PLAYWRIGHT_VERSION" || return 1
+	env -u GITHUB_TOKEN "$py" -m invisible_playwright fetch
 }
 
-_cfb_get() {
+# Fetch a Cloudflare-protected page. Sets html, FS_COOKIES and user_agent.
+_cf_get() {
 	local url=$1
-	local max_retries=3
+	local max_retries=2
 	local attempt
-	_ensure_cfb || return 1
+	_ensure_invpw || return 1
+	local endpoint="${INVPW_WS:-}"
+	[[ -n "$endpoint" ]] || endpoint=$(<"$INVPW_ENDPOINT_FILE")
+	local python_bin="$INVPW_VENV/bin/python"
+	[[ -x "$python_bin" ]] || python_bin="python3"
 
 	for attempt in $(seq 1 $max_retries); do
-		local response_file
-		rm -f /tmp/cfb_response_headers.txt
-		response_file=$(mktemp)
-		local http_code
-		http_code=$(curl -s -o "$response_file" -w '%{http_code}' \
-			-D /tmp/cfb_response_headers.txt \
-			-G --data-urlencode "url=$url" \
-			--max-time 120 \
-			"http://localhost:8000/html")
-		if [[ "$http_code" == "200" ]]; then
-			html=$(cat "$response_file")
-			if [[ -n "$html" ]]; then
-				export FS_COOKIES
-				FS_COOKIES=$(grep -i '^x-cf-bypasser-cookies:' /tmp/cfb_response_headers.txt 2>/dev/null | cut -d':' -f2- | xargs)
-				local cfb_ua
-				cfb_ua=$(grep -i '^x-cf-bypasser-user-agent:' /tmp/cfb_response_headers.txt 2>/dev/null | cut -d':' -f2- | xargs)
-				[[ -n "$cfb_ua" ]] && user_agent="$cfb_ua"
-				rm -f "$response_file" /tmp/cfb_response_headers.txt
+		local result status="" page_html=""
+		if result=$("$python_bin" ./src/build/helper/invpw_render.py "$endpoint" "$url" "" "${FS_COOKIES:-}"); then
+			status=$(jq -r '.status // 0' <<<"$result" 2>/dev/null)
+			page_html=$(jq -r '.html // empty' <<<"$result" 2>/dev/null)
+			# 404 pages are passed through: get_apk searches the uploads pages when it sees one.
+			if [[ -n "$page_html" && "$status" =~ ^[0-9]+$ ]] && (( status < 400 || status == 404 )); then
+				html="$page_html"
+				local new_cookies new_ua
+				new_cookies=$(jq -r '.cookies // empty' <<<"$result")
+				new_ua=$(jq -r '.user_agent // empty' <<<"$result")
+				[[ -n "$new_cookies" ]] && export FS_COOKIES="$new_cookies"
+				[[ -n "$new_ua" ]] && user_agent="$new_ua"
 				return 0
 			fi
-		else
-			yellow_log "[!] CFB attempt $attempt/$max_retries: HTTP $http_code: $url"
 		fi
+		yellow_log "[!] invisible-playwright attempt $attempt/$max_retries failed (HTTP ${status:-none}): $url" >&2
 	done
+	red_log "[-] invisible-playwright failed after $max_retries attempts: $url" >&2
 	return 1
-}
-
-_FFS_FAILED=0
-
-_cf_get() {
-	if [[ "$_FFS_FAILED" -eq 0 ]]; then
-		_fs_get "$@" && return 0
-		yellow_log "[!] FlareSolverr failed, falling back to CFB"
-		_FFS_FAILED=1
-	fi
-	_cfb_get "$@"
 }
 
 get_apkmirror_version_code() {
@@ -1210,7 +1191,7 @@ get_apk_uptodown() {
 		fi
 	fi
 
-	# 2. Fallback to FlareSolverr / CFB shell scraping pipeline if helper failed
+	# 2. Fallback to invisible-playwright shell scraping pipeline if helper failed
 	if [[ "$downloaded" == "false" ]]; then
 		if [[ -z "$base_url" ]]; then
 			# Generate candidate URL from package name or app slug
