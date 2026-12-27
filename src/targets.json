@@ -344,8 +344,7 @@
         "type": "bundle",
         "arch": "universal",
         "dpi": "120-640dpi",
-        "minver": "Android 12L+",
-        "fallback_chplay": true
+        "minver": "Android 12L+"
       }
     },
     {
