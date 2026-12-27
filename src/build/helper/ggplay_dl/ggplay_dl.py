@@ -583,7 +583,8 @@ class GooglePlaySession:
             with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED) as zf:
                 zf.write(base_apk, "base.apk")
                 for split in splits:
-                    zf.write(os.path.join(tmp_dir, split["name"]), split["name"])
+                    # APKEditor ignores entries without the .apk extension when merging
+                    zf.write(os.path.join(tmp_dir, split["name"]), f"{split['name'].removesuffix('.apk')}.apk")
             total_size = os.path.getsize(output_path)
             for f in os.listdir(tmp_dir):
                 os.remove(os.path.join(tmp_dir, f))

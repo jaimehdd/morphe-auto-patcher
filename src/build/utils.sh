@@ -1393,6 +1393,29 @@ get_apk_chplay() {
 	fi
 }
 
+# List every app version the downloaded .mpp bundles support for a package, one per line
+list_supported_versions() {
+	java -jar morphe-desktop-*.jar list-patches --with-packages --with-versions --patches *.mpp 2>/dev/null | awk -v pkg="$1" '
+		/^Index:/ { found = 0; printing = 0 }
+		/Package name: / { found = ($3 == pkg); printing = 0; next }
+		/Compatible versions:/ { printing = found; next }
+		/:/ { printing = 0; next }
+		printing {
+			gsub(/^[[:space:]-]+/, "")
+			if ($1 != "") print $1
+		}
+	' | sort -Vu
+}
+
+# Google Play only serves the latest version, so check it against the bundle before patching.
+# Returns 0 if supported, 1 if not, 2 if the supported versions could not be read.
+is_supported_version() {
+	local supported
+	supported=$(list_supported_versions "$1")
+	[[ -z "$supported" ]] && return 2
+	grep -Fxq -- "$2" <<< "$supported"
+}
+
 # Download standalone APK directly from an official URL template (e.g. OsmAnd download.osmand.net)
 get_apk_direct_url() {
 	local pkg_name=$1 apk_name=$2 url_template=$3
