@@ -324,30 +324,6 @@
       }
     },
     {
-      "id": "strava",
-      "aliases": ["strava-madushas"],
-      "org": "Morphe-Community",
-      "app_name": "strava",
-      "variant": "madushas",
-      "package": "com.strava",
-      "patches_dir": "strava",
-      "omit_patch_version": true,
-      "asset_regex": "strava.*madushas.*apk",
-      "sources": [
-        {
-          "repo": "madushas/morphe-patches-custom",
-          "tag_mode": "latest",
-          "name": "Madushas Patches"
-        }
-      ],
-      "apk": {
-        "name": "strava-arm64-v8a",
-        "type": "bundle",
-        "source": "chplay",
-        "require_supported_version": true
-      }
-    },
-    {
       "id": "windy",
       "org": "Morphe-Community",
       "app_name": "windy",

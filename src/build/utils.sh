@@ -1319,30 +1319,6 @@ get_apk_uptodown() {
 	green_log "[+] Successfully obtained $apk_name from Uptodown"
 }
 
-# Print a Python that can run ggplay_dl. Distro Pythons ship an old protobuf and refuse
-# pip installs, so fall back to a private venv.
-_ggplay_python() {
-	local req_file="$1" venv="${GGPLAY_VENV:-/tmp/ggplay-venv}" py
-	local check="import sys; sys.dont_write_bytecode = True; sys.path.insert(0, '${req_file%/*}'); import requests, socks, ggplay_pb2"
-
-	for py in python3 "$venv/bin/python"; do
-		if "$py" -c "$check" >/dev/null 2>&1; then
-			echo "$py"
-			return 0
-		fi
-	done
-
-	green_log "[+] Installing ggplay_dl Python dependencies..." >&2
-	if python3 -m venv "$venv" >&2 &&
-		"$venv/bin/python" -m pip install -q --disable-pip-version-check -r "$req_file" >&2 &&
-		"$venv/bin/python" -c "$check" >&2; then
-		echo "$venv/bin/python"
-		return 0
-	fi
-	red_log "[-] Failed to install ggplay_dl Python dependencies" >&2
-	return 1
-}
-
 # Download APK from Google Play Store via AuroraStore anonymous auth
 get_apk_chplay() {
 	local pkg_name=$1 apk_name=$2
@@ -1351,8 +1327,12 @@ get_apk_chplay() {
 	local helper_script="./src/build/helper/ggplay_dl/ggplay_dl.py"
 	local req_file="./src/build/helper/ggplay_dl/requirements.txt"
 
-	local py
-	py=$(_ggplay_python "$req_file") || return 1
+	if ! python3 -c "import requests, google.protobuf, socks" >/dev/null 2>&1; then
+		if [[ -f "$req_file" ]]; then
+			green_log "[+] Installing ggplay_dl Python dependencies..."
+			python3 -m pip install -q -r "$req_file" >/dev/null 2>&1 || true
+		fi
+	fi
 
 	green_log "[+] Downloading $apk_name from Google Play (Ch Play) [$pkg_name]"
 
@@ -1360,7 +1340,7 @@ get_apk_chplay() {
 	[[ -n "$dispenser_url" ]] && dispenser_arg="--dispenser $dispenser_url"
 
 	local result
-	result=$("$py" "$helper_script" "$pkg_name" "./download/$apk_name.apk" $dispenser_arg 2>&1)
+	result=$(python3 "$helper_script" "$pkg_name" "./download/$apk_name.apk" $dispenser_arg 2>&1)
 	local exit_code=$?
 
 	local logs
@@ -1411,29 +1391,6 @@ get_apk_chplay() {
 			fi
 		fi
 	fi
-}
-
-# List every app version the downloaded .mpp bundles support for a package, one per line
-list_supported_versions() {
-	java -jar morphe-desktop-*.jar list-patches --with-packages --with-versions --patches *.mpp 2>/dev/null | awk -v pkg="$1" '
-		/^Index:/ { found = 0; printing = 0 }
-		/Package name: / { found = ($3 == pkg); printing = 0; next }
-		/Compatible versions:/ { printing = found; next }
-		/:/ { printing = 0; next }
-		printing {
-			gsub(/^[[:space:]-]+/, "")
-			if ($1 != "") print $1
-		}
-	' | sort -Vu
-}
-
-# Google Play only serves the latest version, so check it against the bundle before patching.
-# Returns 0 if supported, 1 if not, 2 if the supported versions could not be read.
-is_supported_version() {
-	local supported
-	supported=$(list_supported_versions "$1")
-	[[ -z "$supported" ]] && return 2
-	grep -Fxq -- "$2" <<< "$supported"
 }
 
 # Download standalone APK directly from an official URL template (e.g. OsmAnd download.osmand.net)

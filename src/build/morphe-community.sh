@@ -107,7 +107,7 @@ build_community_app() {
 	src_tag=$(jq -r '.sources[0].tag_mode // ""' <<< "$target_json")
 	[[ "$use_beta" == "true" || -z "$src_tag" ]] && src_tag="$tag"
 
-	local apk_name apk_type arch dpi minver apk_source fallback_uptodown fallback_chplay url_template strip_libs require_supported
+	local apk_name apk_type arch dpi minver apk_source fallback_uptodown fallback_chplay url_template strip_libs
 	apk_name=$(jq -r '.apk.name' <<< "$target_json")
 	apk_type=$(jq -r '.apk.type // "apk"' <<< "$target_json")
 	arch=$(jq -r '.apk.arch // ""' <<< "$target_json")
@@ -118,7 +118,6 @@ build_community_app() {
 	fallback_chplay=$(jq -r 'if .apk.fallback_chplay then "true" else "false" end' <<< "$target_json")
 	url_template=$(jq -r '.apk.url_template // ""' <<< "$target_json")
 	strip_libs=$(jq -r '.apk.strip_libs // ""' <<< "$target_json")
-	require_supported=$(jq -r 'if .apk.require_supported_version then "true" else "false" end' <<< "$target_json")
 
 	export APP_NAME VARIANT OMIT_PATCH_VERSION
 	if [ -n "$GITHUB_ENV" ]; then
@@ -130,19 +129,6 @@ build_community_app() {
 	community_dl "$src_name" "$src_owner" "$src_tag"
 	get_patches_key "$patches_dir"
 	_download_target_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver" "$apk_source" "$fallback_uptodown" "$fallback_chplay" "$url_template"
-
-	# A failed download is left for patch() to report
-	if [[ "$require_supported" == "true" && -f "./download/$apk_name.apk" ]]; then
-		local support_status=0
-		is_supported_version "$pkg" "$version" || support_status=$?
-		if [[ $support_status -eq 2 ]]; then
-			red_log "[-] Could not read supported versions for $pkg from the patch bundle"
-			return 1
-		elif [[ $support_status -ne 0 ]]; then
-			yellow_log "[!] $APP_NAME ${version:-unknown} is not supported by $src_repo yet, skipping build"
-			return 0
-		fi
-	fi
 
 	release_exists && return 0
 

@@ -27,7 +27,6 @@ DISPLAY_NAMES: dict[str, str] = {
     "adguard": "AdGuard",
     "brave": "Brave",
     "booking": "Booking.com",
-    "strava": "Strava",
     "windy": "Windy",
     "linkedin": "LinkedIn",
     "niagram": "Niagram",
