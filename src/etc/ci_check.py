@@ -267,7 +267,7 @@ def stamp_checked_patch_version(
 
 
 def detect_compatible_version_from_mpp(
-    desktop_jar: Path, mpp_path: Path, package_name: str
+    desktop_jar: Path, mpp_path: Path, package_name: str, include_experimental: bool = False
 ) -> str:
     cmd = [
         "java",
@@ -276,9 +276,10 @@ def detect_compatible_version_from_mpp(
         "list-patches",
         "--with-packages",
         "--with-versions",
-        "--patches",
-        str(mpp_path),
     ]
+    if include_experimental:
+        cmd.append("--include-experimental")
+    cmd.extend(["--patches", str(mpp_path)])
     proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
     if proc.returncode != 0 or not proc.stdout:
         return ""
@@ -505,7 +506,12 @@ def main() -> int:
                         mpp_dest = Path(tmpdir_obj.name) / f"{tid}-{mpp_asset['name']}"
                         try:
                             download_file(mpp_asset["browser_download_url"], mpp_dest, token=token)
-                            compat_ver = detect_compatible_version_from_mpp(jar, mpp_dest, target["package"])
+                            compat_ver = detect_compatible_version_from_mpp(
+                                jar,
+                                mpp_dest,
+                                target["package"],
+                                include_experimental=bool(target.get("use_experimental", False)),
+                            )
                             if compat_ver:
                                 expected_tag = f"{tag_prefix_for(target)}-{compat_ver}"
                                 matched_rel = release_has_apk_for_tag(own_releases, expected_tag)

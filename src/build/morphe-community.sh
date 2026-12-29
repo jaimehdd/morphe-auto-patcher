@@ -87,11 +87,12 @@ build_community_app() {
 	APP_NAME=$(jq -r '.app_name' <<< "$target_json")
 	VARIANT=$(jq -r '.variant' <<< "$target_json")
 	OMIT_PATCH_VERSION=$(jq -r 'if .omit_patch_version then "true" else "false" end' <<< "$target_json")
-	local pkg patches_dir auto_discover force_detach
+	local pkg patches_dir auto_discover force_detach use_experimental
 	pkg=$(jq -r '.package' <<< "$target_json")
 	patches_dir=$(jq -r '.patches_dir' <<< "$target_json")
 	auto_discover=$(jq -r 'if .auto_discover then "true" else "false" end' <<< "$target_json")
 	force_detach=$(jq -r 'if .detach_play_store then "true" else "false" end' <<< "$target_json")
+	use_experimental=$(jq -r 'if .use_experimental then "true" else "false" end' <<< "$target_json")
 
 	local src_repo src_owner src_name src_tag
 	src_repo=$(jq -r '.sources[0].repo' <<< "$target_json")
@@ -120,7 +121,9 @@ build_community_app() {
 
 	community_dl "$src_name" "$src_owner" "$src_tag"
 	get_patches_key "$patches_dir"
+	export use_experimental
 	_download_target_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver" "$apk_source" "$fallback_uptodown" "$url_template"
+	unset use_experimental
 
 	release_exists && return 0
 

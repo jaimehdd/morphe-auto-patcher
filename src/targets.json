@@ -193,6 +193,7 @@
       "installed_package": "app.morphe.android.apps.photos",
       "patches_dir": "gg-photos",
       "omit_patch_version": false,
+      "use_experimental": true,
       "asset_regex": "(google-photos|gg-photos).*mahfujarr.*apk",
       "sources": [
         {

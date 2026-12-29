@@ -517,7 +517,9 @@ detect_version() {
 	  local jar_prefix="morphe-desktop-" patch_glob="*.mpp"
 
 	  if [[ $(ls "${jar_prefix}"*.jar 2>/dev/null) =~ ${jar_prefix}([0-9]+) ]]; then
-	    local list_patches_flags="list-patches --with-packages --with-versions --with-options --patches"
+	    local list_patches_flags="list-patches --with-packages --with-versions --with-options"
+	    [[ "${use_experimental:-false}" == "true" ]] && list_patches_flags+=" --include-experimental"
+	    list_patches_flags+=" --patches"
 	    local patches_info
 	    patches_info=$(java -jar "${jar_prefix}"*.jar $list_patches_flags $patch_glob 2>/dev/null)
 
