@@ -188,17 +188,17 @@
       "aliases": ["google-photos"],
       "org": "Morphe-Community",
       "app_name": "google-photos",
-      "variant": "kasimeka",
+      "variant": "mahfujarr",
       "package": "com.google.android.apps.photos",
       "installed_package": "app.morphe.android.apps.photos",
       "patches_dir": "gg-photos",
-      "omit_patch_version": true,
-      "asset_regex": "(google-photos|gg-photos).*kasimeka.*apk",
+      "omit_patch_version": false,
+      "asset_regex": "(google-photos|gg-photos).*mahfujarr.*apk",
       "sources": [
         {
-          "repo": "kasimeka/morphe-patches",
+          "repo": "mahfujarr/morphe-google-photos",
           "tag_mode": "latest",
-          "name": "Kasimeka Patches"
+          "name": "Mahfujarr Patches"
         }
       ],
       "apk": {
