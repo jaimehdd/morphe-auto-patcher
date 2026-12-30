@@ -256,8 +256,13 @@ _find_android_build_tool() {
 niagram() {
 	APP_NAME="niagram"
 	VARIANT="premium-icon"
-	[ -n "$GITHUB_ENV" ] && echo "APP_NAME=$APP_NAME" >> "$GITHUB_ENV"
-	[ -n "$GITHUB_ENV" ] && echo "VARIANT=$VARIANT" >> "$GITHUB_ENV"
+	OMIT_PATCH_VERSION="true"
+	export APP_NAME VARIANT OMIT_PATCH_VERSION
+	if [ -n "$GITHUB_ENV" ]; then
+		echo "APP_NAME=$APP_NAME" >> "$GITHUB_ENV"
+		echo "VARIANT=$VARIANT" >> "$GITHUB_ENV"
+		echo "OMIT_PATCH_VERSION=true" >> "$GITHUB_ENV"
+	fi
 
 	local auth_header=()
 	[ -n "$GITHUB_TOKEN" ] && auth_header=(-H "Authorization: Bearer $GITHUB_TOKEN")
@@ -285,18 +290,20 @@ niagram() {
 		exit 1
 	fi
 
+	local upstream_ver=""
 	if [[ "$asset_name" =~ Niagram-v([0-9]+(\.[0-9]+)+) ]]; then
-		version="${BASH_REMATCH[1]}"
-	else
-		version="$release_tag"
+		upstream_ver="${BASH_REMATCH[1]}"
 	fi
-	patch_version="${release_tag#v}"
-	[[ -z "$patch_version" || "$patch_version" == "null" ]] && patch_version="1.0.0"
+	version="${release_tag#v}"
+	if [[ -z "$version" || "$version" == "null" ]]; then
+		version="${upstream_ver:-1}"
+	fi
+	patch_version="$version"
 
 	export version patch_version
 	export_app_version "$version"
 	[ -n "$GITHUB_ENV" ] && echo "patch_version=$patch_version" >> "$GITHUB_ENV"
-	green_log "[+] Target Niagram version: $version (build $patch_version, $asset_name)"
+	green_log "[+] Target Niagram versionCode: $version${upstream_ver:+ (app $upstream_ver)}, asset: $asset_name"
 
 	release_exists && return 0
 

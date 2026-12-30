@@ -378,7 +378,8 @@
       "app_name": "niagram",
       "variant": "premium-icon",
       "package": "top.nkbe.niagram",
-      "omit_patch_version": false,
+      "omit_patch_version": true,
+      "use_version_code": true,
       "custom_builder": "niagram",
       "asset_regex": "niagram.*premium-icon.*apk",
       "sources": [

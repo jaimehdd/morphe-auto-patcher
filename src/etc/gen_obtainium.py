@@ -60,6 +60,7 @@ def build_obtainium_entry(target: dict[str, Any]) -> dict[str, Any]:
     tid = target["id"]
     name = DISPLAY_NAMES.get(tid, target["app_name"].replace("-", " ").title())
     omit_patch_ver = bool(target.get("omit_patch_version", False))
+    use_ver_code = bool(target.get("use_version_code", False))
     rel_regex = release_regex_for(target)
 
     additional_settings = {
@@ -84,7 +85,7 @@ def build_obtainium_entry(target: dict[str, Any]) -> dict[str, Any]:
         "releaseDateAsVersion": False,
         "releaseTitleAsVersion": False,
         "extractVersionFromAssetName": False,
-        "useVersionCodeAsOSVersion": False,
+        "useVersionCodeAsOSVersion": use_ver_code,
     }
 
     return {
