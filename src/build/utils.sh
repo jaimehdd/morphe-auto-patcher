@@ -20,6 +20,21 @@ ensure_apkeditor() {
 	fi
 }
 
+# Neuter Loki Patches' forced launcher long-press shortcut methods inside .mpp extension DEX
+strip_loki_shortcuts() {
+	local mpp_files=()
+	local f
+	for f in patches-*.mpp; do
+		[ -e "$f" ] && mpp_files+=("$f")
+	done
+	if [[ ${#mpp_files[@]} -eq 0 ]]; then
+		yellow_log "[!] strip_loki_shortcuts: no patches-*.mpp found"
+		return 0
+	fi
+	green_log "[+] Stripping forced launcher shortcuts from Loki bundle: ${mpp_files[*]}"
+	python3 ./src/build/helper/strip_loki_shortcuts.py "${mpp_files[@]}"
+}
+
 #################################################
 
 # Colored output logs

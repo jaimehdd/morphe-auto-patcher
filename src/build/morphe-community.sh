@@ -120,6 +120,9 @@ build_community_app() {
 	fi
 
 	community_dl "$src_name" "$src_owner" "$src_tag"
+	if [[ "$src_repo" == "lokesh-sparrow/loki-patches" ]]; then
+		strip_loki_shortcuts
+	fi
 	get_patches_key "$patches_dir"
 	export use_experimental
 	_download_target_apk "$pkg" "$apk_name" "$apk_type" "$arch" "$dpi" "$minver" "$apk_source" "$fallback_uptodown" "$url_template"

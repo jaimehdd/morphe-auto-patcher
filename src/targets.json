@@ -350,19 +350,19 @@
     },
     {
       "id": "linkedin",
-      "aliases": ["linkedin-amfakh", "linkedin-loki", "linkedin-badfella", "linkedin-michii"],
+      "aliases": ["linkedin-loki", "linkedin-amfakh", "linkedin-badfella", "linkedin-michii"],
       "org": "Morphe-Community",
       "app_name": "linkedin",
-      "variant": "amfakh",
+      "variant": "loki",
       "package": "com.linkedin.android",
       "patches_dir": "linkedin",
       "omit_patch_version": true,
-      "asset_regex": "linkedin.*amfakh.*apk",
+      "asset_regex": "linkedin.*loki.*apk",
       "sources": [
         {
-          "repo": "amfakh/fakh-patches",
+          "repo": "lokesh-sparrow/loki-patches",
           "tag_mode": "latest",
-          "name": "Amfakh Patches"
+          "name": "Loki Patches"
         }
       ],
       "apk": {
