@@ -129,12 +129,16 @@ def patch_dex(dex_bytes: bytes) -> tuple[bytes, list[str]]:
                 # code_item layout:
                 #   registers_size (H), ins_size (H), outs_size (H), tries_size (H),
                 #   debug_info_off (I), insns_size (I), insns (H[insns_size])
-                _, ins_size, _, _, _, insns_size = struct.unpack_from("<HHHHII", buf, code_off)
+                _, _, _, _, _, insns_size = struct.unpack_from("<HHHHII", buf, code_off)
                 if insns_size < 1:
                     raise ValueError(f"Unexpected empty code_item for {m_cls}->{m_name}")
 
-                # Keep registers_size == ins_size, zero outs/tries/debug_info, single return-void (0x000e)
-                struct.pack_into("<HHHHIIH", buf, code_off, ins_size, ins_size, 0, 0, 0, 1, 0x000E)
+                # Keep the 16-byte code_item header (including insns_size and tries_size) intact
+                # so the code_item byte length and section alignment in TYPE_CODE_ITEM never shift.
+                # Fill every 16-bit code unit with return-void (0x000e) so PC=0 returns immediately
+                # and any existing try/catch offsets remain valid 1-unit instruction boundaries.
+                insns_off = code_off + 16
+                buf[insns_off : insns_off + insns_size * 2] = b"\x0e\x00" * insns_size
                 patched.append(f"{m_cls}->{m_name}()V")
 
     if patched:
